@@ -1,0 +1,15 @@
+{
+  "products": [
+    {
+      "id": "suit-001",
+      "name": "Men's Shalwar Kameez Suit",
+      "colour": "Charcoal Grey",
+      "fabric": "Add confirmed fabric type",
+      "price": "",
+      "image": "assets/products/suit-001.jpg",
+      "whatsapp_number": "YOUR_WHATSAPP_NUMBER_WITH_COUNTRY_CODE",
+      "narration_ur": "یہ خوبصورت مردانہ شلوار قمیض سوٹ دستیاب ہے۔ رنگ، کپڑے اور قیمت کی تفصیل جاننے اور آرڈر دینے کے لیے واٹس ایپ پر رابطہ کریں۔",
+      "narration_en": "Explore this men's Shalwar Kameez suit. Message us on WhatsApp for available sizes, fabric details and ordering information."
+    }
+  ]
+}

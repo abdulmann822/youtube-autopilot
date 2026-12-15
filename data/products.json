@@ -1,0 +1,16 @@
+
+{
+  "products": [
+    {
+      "id": "suit-001",
+      "name": "Men's Shalwar Kameez Suit",
+      "colour": "Light Grey",
+      "fabric": "Khader Cotton",
+      "price": "2500",
+      "image": "assets/products/suit-001.webp",
+      "whatsapp_number": "923284392122",
+      "narration_ur": "یہ خوبصورت مردانہ شلوار قمیض سوٹ دستیاب ہے۔ رنگ، کپڑے اور قیمت کی تفصیل جاننے اور آرڈر دینے کے لیے واٹس ایپ پر رابطہ کریں۔",
+      "narration_en": "Explore this men's Shalwar Kameez suit. Message us on WhatsApp for available sizes, fabric details and ordering information."
+    }
+  ]
+}

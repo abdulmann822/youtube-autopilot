@@ -1,0 +1,11 @@
+PHASE 2 QUICK START
+
+1. Copy data/products.example.json to data/products.json.
+2. Add a real product photo at assets/products/suit-001.jpg.
+3. Edit product name, colour, fabric, optional price and your WhatsApp number.
+4. Commit and push the Phase 2 files.
+5. GitHub -> Actions -> YouTube AutoPilot - Phase 2 Product Video -> Run workflow.
+6. Select product ID suit-001 and language ur or en.
+7. Download the MP4 from the workflow Artifacts section.
+
+Read PHASE_2_CLOUD_RENDER.md for full instructions.
