@@ -1,0 +1,11 @@
+{
+  "channel_niche": "ADD_YOUR_CHANNEL_NICHE",
+  "default_languages": ["English", "Urdu"],
+  "daily_target": {
+    "shorts": 2,
+    "long_videos": 1
+  },
+  "timezone": "Asia/Karachi",
+  "publishing_mode": "manual_approval",
+  "dry_run": true
+}

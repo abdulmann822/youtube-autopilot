@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div><p class="eyebrow">YOUR LOCAL CONTENT WORKSPACE</p><h1>Channel control center</h1><p>Generate bilingual scripts and metadata for Shorts and long-form videos.</p></div>
+  <a class="button" href="/new">＋ Generate content</a>
+</section>
+<section class="stats">
+  <div class="stat"><small>Content packages</small><strong>{{ jobs|length }}</strong></div>
+  <div class="stat"><small>Publishing mode</small><strong>Private first</strong></div>
+  <div class="stat"><small>App status</small><strong class="green">Running locally</strong></div>
+</section>
+<h2>Content queue</h2>
+{% if jobs %}
+<div class="table-wrap"><table><thead><tr><th>Title / topic</th><th>Format</th><th>Language</th><th>Status</th><th>Upload</th></tr></thead><tbody>
+{% for job in jobs %}
+<tr>
+<td><strong>{{ job.title }}</strong><small class="sub">{{ job.topic }}</small>
+<details><summary>View generated script</summary><pre class="script">{{ job.script }}</pre><p class="sub">{{ job.description }}</p></details></td>
+<td>{{ "Short" if job.kind == "short" else "Long video" }}</td>
+<td>{{ job.language }}</td><td><span class="pill">{{ job.status }}</span></td>
+<td><form method="post" action="/upload/{{ job.id }}"><button class="small-button" type="submit">Upload privately</button></form><small class="sub">Needs videos/job_{{ job.id }}.mp4</small></td>
+</tr>
+{% endfor %}
+</tbody></table></div>
+{% else %}
+<div class="empty"><h3>Your queue is empty</h3><p>Generate your first bilingual content package.</p><a class="button" href="/new">Generate first package</a></div>
+{% endif %}
+<div class="notice"><strong>Next phase:</strong> text-to-speech, licensed visuals, FFmpeg video rendering, thumbnail creation and daily scheduler. Public publishing remains disabled until you configure and test it.</div>
+{% endblock %}

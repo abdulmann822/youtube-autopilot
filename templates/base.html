@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YouTube AutoPilot</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header><div class="brand">▶ YouTube <span>AutoPilot</span></div><nav><a href="/">Dashboard</a><a href="/new">New content</a></nav></header>
+  <main>
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}<section class="messages">{% for message in messages %}<p>{{ message }}</p>{% endfor %}</section>{% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer>Local Windows app · Files stay on this computer</footer>
+</body>
+</html>

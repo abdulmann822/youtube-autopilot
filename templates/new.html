@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<a class="back" href="/">← Back to dashboard</a>
+<h1>Generate an AI content package</h1>
+<p class="muted">Enter a topic and niche. The local AI creates a title, description, tags and spoken script.</p>
+<form class="form-card" method="post">
+  <label>Your channel niche (enter your own)</label>
+  <input name="niche" placeholder="Example: handmade gift packaging, AI tutorials, cooking">
+  <label>Video topic</label>
+  <input name="topic" placeholder="Example: 5 creative gift box ideas" required>
+  <label>Video format</label>
+  <select name="kind">
+    <option value="short">YouTube Short (vertical 9:16)</option>
+    <option value="long">Long-form video (16:9)</option>
+  </select>
+  <label>Language</label>
+  <select name="language">
+    <option value="English + Urdu" selected>English + Urdu</option>
+    <option value="English">English</option>
+    <option value="Urdu">Urdu</option>
+  </select>
+  <label>Target duration</label>
+  <select name="duration">
+    <option>30 seconds</option><option selected>45 seconds</option>
+    <option>60 seconds</option><option>5 minutes</option>
+    <option>8 minutes</option><option>10 minutes</option>
+  </select>
+  <button class="button" type="submit">Generate script + metadata</button>
+</form>
+<div class="notice"><strong>Local AI:</strong> install Ollama and download a model for AI generation. If Ollama is not running, the app uses a basic fallback template so you can test the workflow.</div>
+{% endblock %}

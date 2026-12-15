@@ -1,0 +1,30 @@
+name: YouTube AutoPilot - Phase 1 Cloud Check
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/**'
+      - 'tests/**'
+      - 'data/content_queue.json'
+      - '.github/workflows/phase1-cloud-check.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validate-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate content queue
+        run: python scripts/validate_queue.py
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v

@@ -1,0 +1,10 @@
+YOUTUBE AUTOPILOT - PHASE 1
+
+1. Create a PUBLIC repository named youtube-autopilot.
+2. Extract this ZIP on your PC.
+3. Upload the contents of the extracted folder into the repository root.
+4. Commit to main.
+5. Open Actions > YouTube AutoPilot - Phase 1 Cloud Check > Run workflow.
+6. Verify the run succeeds.
+
+No YouTube credentials are required in Phase 1. No automatic uploads occur.
