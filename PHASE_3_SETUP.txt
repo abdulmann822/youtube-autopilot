@@ -1,0 +1,37 @@
+# YouTube AutoPilot Phase 3 — Product-only video
+
+This package adds a separate Phase 3 workflow. It does not overwrite Phase 1 or Phase 2.
+
+## What it does
+- Creates a 24-second, 9:16 MP4.
+- Builds five animated visual beats from the existing real product photo.
+- Uses different crops and slow zoom framing.
+- Adds English on-screen labels for reliable font rendering.
+- Adds Urdu (`ur`) or English (`en`) voiceover using the existing `edge-tts` dependency.
+- Uploads the MP4 as a GitHub Actions artifact for 7 days.
+
+## Important visual limitation
+The current product catalog has one photo for `suit-001`. Phase 3 creates animated crops of that same photo. It does not create genuine alternate camera angles or fabricate product details. Add 3–5 real photos of the same product later for truly different views.
+
+## Install
+Merge the ZIP contents into the existing project folder:
+`C:\Users\dell\Desktop\YouTube_AutoPilot_Phase1`
+
+Do not replace the whole project folder.
+
+Then from PowerShell:
+```powershell
+cd "C:\Users\dell\Desktop\YouTube_AutoPilot_Phase1"
+git status
+git add .github/workflows/phase3-product-video.yml scripts/render_product_video_phase3.py
+git status
+git commit -m "Add Phase 3 professional product video workflow"
+git push
+```
+
+Then GitHub > Actions > `YouTube AutoPilot - Phase 3 Professional Product Video` > Run workflow.
+Choose branch `main`, product `suit-001`, language `ur`.
+
+The artifact appears on the successful workflow run. Download the ZIP and extract the MP4.
+
+No YouTube upload or WhatsApp message sending is performed.

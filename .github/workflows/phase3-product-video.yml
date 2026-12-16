@@ -1,0 +1,59 @@
+name: YouTube AutoPilot - Phase 3 Professional Product Video
+
+on:
+  workflow_dispatch:
+    inputs:
+      product_id:
+        description: "Product ID from data/products.json"
+        required: true
+        default: "suit-001"
+        type: string
+      language:
+        description: "Voiceover language"
+        required: true
+        default: "ur"
+        type: choice
+        options:
+          - ur
+          - en
+
+permissions:
+  contents: read
+
+jobs:
+  render-professional-product-video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install FFmpeg and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+
+      - name: Install Python packages
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-phase2.txt
+
+      - name: Render Phase 3 video
+        run: |
+          python scripts/render_product_video_phase3.py \
+            --product-id "${{ inputs.product_id }}" \
+            --language "${{ inputs.language }}" \
+            --duration 24
+
+      - name: Upload Phase 3 MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase3-professional-${{ inputs.product_id }}-${{ inputs.language }}
+          path: output/*_phase3.mp4
+          if-no-files-found: error
+          retention-days: 7
