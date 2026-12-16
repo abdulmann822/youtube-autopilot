@@ -1,0 +1,34 @@
+PHASE 4 - PROFESSIONAL PRODUCT VIDEO
+
+This package adds a separate Phase 4 workflow. It does not replace Phase 1, 2, or 3.
+
+FILES
+- assets/phase4/: the four uploaded product photos
+- scripts/render_product_video_phase4.py: renderer
+- .github/workflows/phase4-product-video.yml: GitHub Actions workflow
+
+INSTALL
+1. Extract this ZIP.
+2. Copy the three items/folders into the root of your existing youtube-autopilot project.
+   Merge the .github, assets, and scripts folders when Windows asks.
+3. In PowerShell, open your project folder and run:
+   git status
+4. Review the new files, then:
+   git add .github/workflows/phase4-product-video.yml scripts/render_product_video_phase4.py assets/phase4
+   git status
+5. Commit and push:
+   git commit -m "Add Phase 4 professional product video"
+   git push
+6. Open GitHub Actions, select "YouTube AutoPilot - Phase 4 Professional Product Video",
+   choose branch main and language ur, then click Run workflow.
+7. Download artifact phase4-professional-light-grey-ur.
+
+NOTES
+- The output is one continuous 30-second MP4 in 1080x1920.
+- It uses the four supplied photos; the final scene reuses the folded-suit photo for the call to action.
+- It applies different camera movement patterns and crossfade transitions.
+- Product price is displayed as 2500, as previously supplied. Confirm currency before publishing.
+- The workflow does not upload to YouTube or send WhatsApp messages.
+- Urdu voice uses edge-tts (online service); it requires internet access and may be rate-limited.
+- No background music is bundled. Add only music you have permission to use.
+- Urdu voiceover is included; on-screen typography remains English.
