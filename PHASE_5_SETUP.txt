@@ -1,0 +1,51 @@
+PHASE 5 — SHOPKEEPER-STYLE PRODUCT VIDEO
+
+This is a separate upgrade. It does not replace Phase 4.
+
+WHAT CHANGES
+- At least 48.5 seconds of video (six scenes with five different transitions); it extends if the voice-over needs more time.
+- Pakistani Urdu male voice ur-PK-AsadNeural with slightly slower, lower delivery.
+- Conversational Urdu script written like a friendly local shopkeeper speaking to a customer, with a relaxed pace.
+- Uses the four original Phase 4 product photos already in assets/phase4.
+- 1080x1920 vertical video, 30 FPS.
+- English on-screen labels; Urdu voice-over when language is ur.
+- No people/models, no music, no YouTube auto-upload, and no WhatsApp auto-messaging.
+
+IMPORTANT VOICE NOTE
+The selected Pakistani Urdu male neural voice is the closest built-in free voice used by this workflow.
+The slower pace and conversational wording help, but it is still synthetic text-to-speech and cannot be guaranteed to sound exactly like a real local shopkeeper.
+The workflow uses the online edge-tts service, which may be rate-limited or change.
+
+INSTALL
+1. Extract the ZIP.
+2. Copy the .github and scripts folders into:
+   C:\Users\dell\Desktop\YouTube_AutoPilot_Phase1
+3. Merge folders when Windows asks. Do not delete existing files.
+4. Make sure these four Phase 4 images already exist:
+   assets/phase4/scene-01-fabric-closeup.webp
+   assets/phase4/scene-02-premium-box.webp
+   assets/phase4/scene-03-draped-fabric.webp
+   assets/phase4/scene-04-folded-suit.webp
+
+POWERSHELL
+cd "C:\Users\dell\Desktop\YouTube_AutoPilot_Phase1"
+git status
+git add .github/workflows/phase5-product-video.yml scripts/render_product_video_phase5.py PHASE_5_SETUP.txt
+git commit -m "Add Phase 5 shopkeeper style product video"
+git push
+
+RUN
+1. Open https://github.com/abdulmann822/youtube-autopilot/actions
+2. Select "YouTube AutoPilot - Phase 5 Shopkeeper Style Product Video".
+3. Click Run workflow, choose branch main and language ur.
+4. Click Run workflow and wait for the green check.
+5. Open the completed run and download artifact phase5-shopkeeper-style-ur.
+
+PRODUCT DETAILS USED
+Men's unstitched Shalwar Kameez suit
+Colour: Light Grey
+Fabric: Khaddar Cotton (spelling used in voice script)
+Price: 2500 (currency was not specified, so no currency symbol is added)
+WhatsApp: 0328 439 2122
+
+If the Action fails, share the first red error line and nearby log lines. Do not repeatedly rerun without checking the error.
