@@ -1,0 +1,43 @@
+name: Phase 7 - ALNOOR Ultra Premium 40s Video
+
+on:
+  workflow_dispatch:
+    inputs:
+      language:
+        description: "Voice-over language"
+        required: true
+        default: "ur"
+        type: choice
+        options:
+          - ur
+          - en
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install FFmpeg and Python
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg python3-pip
+          python -m pip install --upgrade pip
+          python -m pip install edge-tts
+
+      - name: Render 40-second video
+        run: python scripts/render_phase7.py --language "${{ inputs.language }}"
+
+      - name: Upload video and SEO files
+        uses: actions/upload-artifact@v4
+        with:
+          name: ALNOOR-Phase7-Premium-${{ inputs.language }}
+          path: |
+            output/ALNOOR_Phase7_Premium_*.mp4
+            SEO_METADATA_PHASE7.json
+          retention-days: 7
