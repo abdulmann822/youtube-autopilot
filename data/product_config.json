@@ -1,0 +1,27 @@
+{
+  "brand": "ALNOOR SHALWAR FABRIC",
+  "whatsapp": "0328 439 2122",
+  "price": "2500",
+  "currency": "",
+  "product": {
+    "name": "Men's Navy Blue Unstitched Shalwar Kameez Fabric",
+    "fabric": "Winter fabric",
+    "colour": "Navy Blue"
+  },
+  "max_video_seconds": 40,
+  "no_repeat_window": 5,
+  "trend_styles": [
+    "luxury_fabric_reveal",
+    "macro_texture",
+    "colour_collection",
+    "complete_suit_look",
+    "folded_suit_reveal",
+    "showroom_presentation",
+    "design_details",
+    "winter_collection",
+    "unstitched_fabric_showcase",
+    "fashion_editorial",
+    "colour_comparison",
+    "sales_advertisement"
+  ]
+}
