@@ -48,8 +48,13 @@ jobs:
           python scripts/render_phase8_video.py --language "${{ inputs.language }}"
 
       - name: Check video quality
+        shell: bash
         run: |
-          python scripts/check_phase8_video.py --video "output/ALNOOR_Phase8_Premium_${{ inputs.language }}.mp4"
+          LANGUAGE=$(echo "${{ inputs.language }}" | tr '[:lower:]' '[:upper:]')
+          VIDEO="output/ALNOOR_Phase8_Premium_${LANGUAGE}.mp4"
+          echo "Checking video: $VIDEO"
+          ls -lh output/
+          python scripts/check_phase8_video.py --video "$VIDEO"
 
       - name: Generate thumbnail options
         run: |
